@@ -1,4 +1,4 @@
-// the actual bucket sort,done in two phases
+// the actual bucket sort,done in two phases :
 // the counting phase 
 // and the grouping phase
 // my previous solution was correct but was doing dynamically extra work of 
