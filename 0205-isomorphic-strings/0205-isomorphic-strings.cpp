@@ -1,19 +1,19 @@
 class Solution {
 public:
     bool isIsomorphic(string s, string t) {
-        
-        if(s.size() !=  t.size()) return false;
 
-        unordered_map<char,char> reverse_map;
-        unordered_map<char,char> char_to_char_map;
+        if(s.size() != t.size()) return false;
 
-        for(auto [idx,ch] : std::views::enumerate(s)){
-            
-            if(reverse_map.contains(t[idx]) && reverse_map[t[idx]] != ch) return false;
-            if(char_to_char_map.contains(ch) && char_to_char_map[ch] != t[idx]) return false;
+        unordered_map<char, char> t_to_s;
+        unordered_map<char, char> s_to_t;
 
-            char_to_char_map[ch] = t[idx];
-            reverse_map[t[idx]] = ch;
+        for(auto [idx, ch] : std::views::enumerate(s)) {
+
+            if(t_to_s.contains(t[idx]) && t_to_s[t[idx]] != ch) return false;
+            if(s_to_t.contains(ch) && s_to_t[ch] != t[idx]) return false;
+
+            s_to_t[ch] = t[idx];
+            t_to_s[t[idx]] = ch;
         }
         return 1;
     }
