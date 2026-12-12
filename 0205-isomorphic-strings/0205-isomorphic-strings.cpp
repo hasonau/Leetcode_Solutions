@@ -13,7 +13,7 @@ public:
             if(s_to_t.contains(ch) && s_to_t[ch] != t[idx]) return false;
 
             s_to_t[ch] = t[idx];
-            t_to_s[t[idx]] = ch;
+            t_to_s[t[idx]] = ch;;
         }
         return 1;
     }
