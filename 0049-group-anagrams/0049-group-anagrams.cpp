@@ -1,19 +1,20 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        unordered_map<string,vector<string>> mapping;
-
+        unordered_map<string, vector<string>> anagramGroups;
         vector<vector<string>> result;
 
-        for(string s : strs){
-            string original_string = s;
-            sort(s.begin(), s.end());
-            mapping[s].push_back(original_string);
-            // else  
+        for (string str : strs) {
+            string originalString = str;
+            sort(str.begin(), str.end());
+
+            anagramGroups[str].push_back(originalString);
         }
-        for (auto& [key, value] : mapping) {
-            result.push_back(value);
+
+        for (auto& [sortedString, groupedWords] : anagramGroups) {
+            result.push_back(groupedWords);
         }
+
         return result;
     }
 };
